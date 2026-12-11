@@ -98,6 +98,7 @@
     "codigoCnes": "https://sepolderf.github.io/fala-grande-natal/ns#codigoCnes",
     "tipoUnidadeCnes": "https://sepolderf.github.io/fala-grande-natal/ns#tipoUnidadeCnes",
     "atendimentoSus": "https://sepolderf.github.io/fala-grande-natal/ns#atendimentoSus",
-    "turnoAtendimento": "https://sepolderf.github.io/fala-grande-natal/ns#turnoAtendimento"
+    "turnoAtendimento": "https://sepolderf.github.io/fala-grande-natal/ns#turnoAtendimento",
+    "codigoFonte": "https://sepolderf.github.io/fala-grande-natal/ns#codigoFonte"
   }
 }
