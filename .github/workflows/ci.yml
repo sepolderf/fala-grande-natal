@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Sobe Scorpio + PostGIS
+        run: docker compose up -d
+
+      - name: Smoke test do broker
+        run: bash scripts/01-smoke-test.sh
+
+      - name: Build e testes (unitários + integração com o Scorpio)
+        env:
+          BROKER_URL: http://localhost:9090
+        run: mvn -B verify
+
+      - name: Logs do Scorpio em caso de falha
+        if: failure()
+        run: docker compose logs scorpio

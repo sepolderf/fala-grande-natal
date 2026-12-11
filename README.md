@@ -1,5 +1,7 @@
 # Fala, Grande Natal!
 
+[![CI](https://github.com/sepolderf/fala-grande-natal/actions/workflows/ci.yml/badge.svg)](https://github.com/sepolderf/fala-grande-natal/actions/workflows/ci.yml)
+
 Plataforma FIWARE para a Região Metropolitana de Natal. Ela junta dados de trânsito e
 a voz das cidades no fediverso, e uma camada de IA gera painéis para os gestores.
 
@@ -14,7 +16,7 @@ a voz das cidades no fediverso, e uma camada de IA gera painéis para os gestore
 
 | Etapa | Entrega | Status |
 |---|---|---|
-| 1 | Scorpio + PostGIS; cliente NGSI-LD; entidades `Cidade` | **em andamento** |
+| 1 | Scorpio 6.0.1 + PostGIS; cliente NGSI-LD; 15 entidades `Cidade` | **concluída** |
 | 2 | Coletor do fediverso (Mastodon) por cidade | próxima |
 | 3 | Transporte coletivo (GTFS) e trânsito | |
 | 4 | Agente de IA e painel para gestores | |
