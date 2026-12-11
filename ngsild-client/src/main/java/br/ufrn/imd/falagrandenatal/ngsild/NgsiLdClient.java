@@ -134,6 +134,7 @@ public class NgsiLdClient {
     public boolean disponivel() {
         try {
             HttpResponse<String> r = http.send(HttpRequest.newBuilder(uri("/types"))
+                            .header("Accept", "application/json")
                             .timeout(Duration.ofSeconds(3)).GET().build(),
                     HttpResponse.BodyHandlers.ofString());
             return r.statusCode() / 100 == 2;
