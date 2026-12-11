@@ -1,0 +1,53 @@
+# Fala, Grande Natal! — Etapa 1: base FIWARE (NGSI-LD)
+# Sobe: Scorpio Broker (all-in-one, Java/Quarkus) + PostgreSQL com PostGIS
+#
+# Uso:  docker compose up -d     |  parar: docker compose down
+#
+# Por que Scorpio: suporte maduro a Context Source Registrations, operações
+# distribuídas e federação de brokers (planejada para etapas futuras),
+# além da API temporal do NGSI-LD.
+#
+# Nota Mac Apple Silicon (M1/M2/M3/M4): forçamos amd64 para garantir que as
+# imagens rodem (via Rosetta). Ative em Docker Desktop > Settings > General >
+# "Use Rosetta for x86/amd64 emulation".
+
+services:
+  scorpio:
+    image: scorpiobroker/all-in-one-runner:${SCORPIO_TAG}
+    platform: linux/amd64
+    container_name: fgn-scorpio
+    hostname: scorpio
+    environment:
+      DBHOST: postgres
+      DBUSER: ${POSTGRES_USER}
+      DBPASS: ${POSTGRES_PASSWORD}
+      DBNAME: ${POSTGRES_DB}
+    ports:
+      - "${BROKER_PORT}:9090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgis/postgis:${POSTGIS_TAG}
+    platform: linux/amd64
+    container_name: fgn-postgres
+    hostname: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"   # exposto só para você inspecionar (psql, DBeaver, pgAdmin)
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  pg-data:
