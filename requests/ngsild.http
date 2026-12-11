@@ -1,0 +1,33 @@
+### Fala, Grande Natal! — requisições NGSI-LD para o REST Client do VS Code
+### Clique em "Send Request" acima de cada bloco. Ambiente: "local" (canto inferior direito).
+
+### 1. Tipos de entidade existentes
+GET {{broker}}/ngsi-ld/v1/types
+Accept: application/json
+
+### 2. Criar a cidade de Natal
+POST {{broker}}/ngsi-ld/v1/entities
+Content-Type: application/ld+json
+
+{
+  "id": "urn:ngsi-ld:Cidade:natal",
+  "type": "Cidade",
+  "nome": { "type": "Property", "value": "Natal" },
+  "location": { "type": "GeoProperty", "value": { "type": "Point", "coordinates": [-35.2094, -5.7945] } },
+  "@context": "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld"
+}
+
+### 3. Ler a cidade
+GET {{broker}}/ngsi-ld/v1/entities/urn:ngsi-ld:Cidade:natal
+Accept: application/json
+
+### 4. Listar todas as cidades
+GET {{broker}}/ngsi-ld/v1/entities?type=Cidade&limit=50
+Accept: application/json
+
+### 5. Cidades a até 20 km de Natal (consulta geográfica)
+GET {{broker}}/ngsi-ld/v1/entities?type=Cidade&georel=near;maxDistance==20000&geometry=Point&coordinates=[-35.2094,-5.7945]
+Accept: application/json
+
+### 6. Apagar a cidade
+DELETE {{broker}}/ngsi-ld/v1/entities/urn:ngsi-ld:Cidade:natal
