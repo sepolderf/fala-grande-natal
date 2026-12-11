@@ -49,10 +49,25 @@ public class NgsiLdClient {
                 .build();
     }
 
-    /** Lê BROKER_URL do ambiente; sem ela, usa o Scorpio local na porta 9090. */
+    /** Contexto do projeto, como o broker o enxerga na rede interna do Docker. */
+    public static final String CONTEXTO_PROJETO = "http://fgn-context/fgn-context.jsonld";
+
+    /**
+     * Lê BROKER_URL e CONTEXT_URL do ambiente. Sem elas, usa o Scorpio local na
+     * porta 9090 e o contexto do projeto (termos dos Smart Data Models).
+     */
     public static NgsiLdClient doAmbiente() {
-        String url = System.getenv().getOrDefault("BROKER_URL", "http://localhost:9090");
-        return new NgsiLdClient(url.isBlank() ? "http://localhost:9090" : url);
+        return new NgsiLdClient(variavel("BROKER_URL", "http://localhost:9090"),
+                variavel("CONTEXT_URL", CONTEXTO_PROJETO));
+    }
+
+    private static String variavel(String nome, String padrao) {
+        String v = System.getenv(nome);
+        return v == null || v.isBlank() ? padrao : v;
+    }
+
+    public String contexto() {
+        return context;
     }
 
     /** Cria a entidade. Devolve {@code false} se ela já existia (HTTP 409). */
@@ -86,6 +101,7 @@ public class NgsiLdClient {
     public Optional<JsonNode> ler(String id) {
         HttpResponse<String> r = enviar(HttpRequest.newBuilder(uri("/entities/" + codificar(id)))
                 .header("Accept", LD_JSON)
+                .header("Link", link())
                 .GET());
         if (r.statusCode() == 404) {
             return Optional.empty();
@@ -156,7 +172,7 @@ public class NgsiLdClient {
             HttpResponse<String> r = enviar(HttpRequest.newBuilder(
                             uri("/entities?" + filtro + "&limit=" + TAMANHO_PAGINA + "&offset=" + offset))
                     .header("Accept", LD_JSON)
-                    .header("Link", "<" + context + ">; rel=\"http://www.w3.org/ns/json-ld#context\"; type=\"application/ld+json\"")
+                    .header("Link", link())
                     .GET());
             exigir(r, 200);
             JsonNode pagina = parse(r.body());
@@ -165,6 +181,11 @@ public class NgsiLdClient {
                 return todas;
             }
         }
+    }
+
+    /** Cabeçalho Link que diz ao broker com qual @context compactar a resposta. */
+    private String link() {
+        return "<" + context + ">; rel=\"http://www.w3.org/ns/json-ld#context\"; type=\"application/ld+json\"";
     }
 
     private URI uri(String caminho) {

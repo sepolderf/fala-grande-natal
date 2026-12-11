@@ -20,7 +20,8 @@ public final class CargaCidades {
             System.exit(1);
         }
         for (Cidade c : CidadesRmNatal.todas()) {
-            broker.criarOuAtualizar(c.paraNgsiLd(broker.json()));
+            broker.apagar(c.id()); // recria do zero, para não sobrar atributo de versões antigas
+            broker.criar(c.paraNgsiLd(broker.json()));
             System.out.println("OK  " + c.id());
         }
         System.out.println(broker.listarPorTipo(Cidade.TIPO).size() + " cidades no broker.");

@@ -14,6 +14,11 @@
   <artifactId>ngsild-client</artifactId>
   <name>Cliente NGSI-LD</name>
 
+  <properties>
+    <!-- Programa padrão do exec:java; troque com -Dexec.mainClass=... -->
+    <exec.mainClass>br.ufrn.imd.falagrandenatal.cidades.CargaCidades</exec.mainClass>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
@@ -37,9 +42,6 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.5.1</version>
-        <configuration>
-          <mainClass>br.ufrn.imd.falagrandenatal.cidades.CargaCidades</mainClass>
-        </configuration>
       </plugin>
       <!-- Testes *IT rodam contra o Scorpio em BROKER_URL (padrão http://localhost:9090). -->
       <plugin>
