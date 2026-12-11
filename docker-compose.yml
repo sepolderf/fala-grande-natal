@@ -27,6 +27,20 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      fgn-context:
+        condition: service_started
+    restart: unless-stopped
+
+  # Serve o @context do projeto (contracts/fgn-context.jsonld), com os termos
+  # dos Smart Data Models. O Scorpio busca o contexto aqui, pela rede interna.
+  fgn-context:
+    image: nginx:1.27-alpine
+    container_name: fgn-context
+    hostname: fgn-context
+    volumes:
+      - ./contracts:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:8090:80"   # para você abrir o contexto no navegador
     restart: unless-stopped
 
   postgres:
