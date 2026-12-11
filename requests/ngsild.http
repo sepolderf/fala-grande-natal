@@ -1,33 +1,42 @@
 ### Fala, Grande Natal! — requisições NGSI-LD para o REST Client do VS Code
 ### Clique em "Send Request" acima de cada bloco. Ambiente: "local" (canto inferior direito).
+###
+### O cabeçalho Link diz ao Scorpio qual @context usar. Com ele, os nomes curtos
+### (PointOfInterest, name, category, Cidade...) funcionam nas consultas e nas respostas.
+
+@ctx = <http://fgn-context/fgn-context.jsonld>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"
 
 ### 1. Tipos de entidade existentes
 GET {{broker}}/ngsi-ld/v1/types
 Accept: application/json
+Link: {{ctx}}
 
-### 2. Criar a cidade de Natal
-POST {{broker}}/ngsi-ld/v1/entities
-Content-Type: application/ld+json
-
-{
-  "id": "urn:ngsi-ld:Cidade:natal",
-  "type": "Cidade",
-  "nome": { "type": "Property", "value": "Natal" },
-  "location": { "type": "GeoProperty", "value": { "type": "Point", "coordinates": [-35.2094, -5.7945] } },
-  "@context": "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld"
-}
-
-### 3. Ler a cidade
-GET {{broker}}/ngsi-ld/v1/entities/urn:ngsi-ld:Cidade:natal
+### 2. As 15 cidades da RM Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=Cidade&options=keyValues&limit=50
 Accept: application/json
+Link: {{ctx}}
 
-### 4. Listar todas as cidades
-GET {{broker}}/ngsi-ld/v1/entities?type=Cidade&limit=50
+### 3. Cidades a até 20 km de Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=Cidade&georel=near;maxDistance==20000&geometry=Point&coordinates=[-35.1986,-5.79357]&options=keyValues&attrs=nome
 Accept: application/json
+Link: {{ctx}}
 
-### 5. Cidades a até 20 km de Natal (consulta geográfica)
-GET {{broker}}/ngsi-ld/v1/entities?type=Cidade&georel=near;maxDistance==20000&geometry=Point&coordinates=[-35.2094,-5.7945]
+### 4. Unidades de saúde municipais a até 1,5 km do centro de Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&georel=near;maxDistance==1500&geometry=Point&coordinates=[-35.2094,-5.7945]&options=keyValues&attrs=name,description,address
 Accept: application/json
+Link: {{ctx}}
 
-### 6. Apagar a cidade
-DELETE {{broker}}/ngsi-ld/v1/entities/urn:ngsi-ld:Cidade:natal
+### 5. Unidades de saúde de Parnamirim
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=refCidade==%22urn:ngsi-ld:Cidade:parnamirim%22&options=keyValues&attrs=name,description&limit=100
+Accept: application/json
+Link: {{ctx}}
+
+### 6. Hospitais municipais da RM Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=category==%22hospital%22&options=keyValues&attrs=name,refCidade
+Accept: application/json
+Link: {{ctx}}
+
+### 7. Uma unidade pelo id (Centro de Saúde de Arês)
+GET {{broker}}/ngsi-ld/v1/entities/urn:ngsi-ld:PointOfInterest:cnes:2374528
+Accept: application/json
+Link: {{ctx}}
