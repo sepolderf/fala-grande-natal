@@ -1,0 +1,92 @@
+[
+  {
+    "codigoIbge": "2408102",
+    "nome": "Natal",
+    "latitude": -5.79357,
+    "longitude": -35.1986
+  },
+  {
+    "codigoIbge": "2401206",
+    "nome": "Arês",
+    "latitude": -6.18831,
+    "longitude": -35.1608
+  },
+  {
+    "codigoIbge": "2401701",
+    "nome": "Bom Jesus",
+    "latitude": -5.98648,
+    "longitude": -35.5792
+  },
+  {
+    "codigoIbge": "2402600",
+    "nome": "Ceará-Mirim",
+    "latitude": -5.64323,
+    "longitude": -35.4247
+  },
+  {
+    "codigoIbge": "2403608",
+    "nome": "Extremoz",
+    "latitude": -5.70143,
+    "longitude": -35.3048
+  },
+  {
+    "codigoIbge": "2404200",
+    "nome": "Goianinha",
+    "latitude": -6.26486,
+    "longitude": -35.1943
+  },
+  {
+    "codigoIbge": "2404606",
+    "nome": "Ielmo Marinho",
+    "latitude": -5.82447,
+    "longitude": -35.55
+  },
+  {
+    "codigoIbge": "2407104",
+    "nome": "Macaíba",
+    "latitude": -5.85229,
+    "longitude": -35.3552
+  },
+  {
+    "codigoIbge": "2407500",
+    "nome": "Maxaranguape",
+    "latitude": -5.52181,
+    "longitude": -35.2631
+  },
+  {
+    "codigoIbge": "2407807",
+    "nome": "Monte Alegre",
+    "latitude": -6.07063,
+    "longitude": -35.3253
+  },
+  {
+    "codigoIbge": "2408201",
+    "nome": "Nísia Floresta",
+    "latitude": -6.09329,
+    "longitude": -35.1991
+  },
+  {
+    "codigoIbge": "2403251",
+    "nome": "Parnamirim",
+    "latitude": -5.91116,
+    "longitude": -35.271
+  },
+  {
+    "codigoIbge": "2412005",
+    "nome": "São Gonçalo do Amarante",
+    "latitude": -5.79068,
+    "longitude": -35.3257
+  },
+  {
+    "codigoIbge": "2412203",
+    "nome": "São José de Mipibu",
+    "latitude": -6.0773,
+    "longitude": -35.2417
+  },
+  {
+    "codigoIbge": "2414803",
+    "nome": "Vera Cruz",
+    "latitude": -6.04399,
+    "longitude": -35.428
+  }
+]
