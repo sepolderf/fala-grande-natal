@@ -27,7 +27,7 @@ curl -s -o /dev/null -w "HTTP %{http_code} (esperado 201)\n" -X POST "$BROKER/ng
 
 echo; echo "== Lendo de volta"
 curl -s "$BROKER/ngsi-ld/v1/entities/urn:ngsi-ld:Cidade:smoke-natal" \
-  -H 'Accept: application/json' | python3 -m json.tool
+  -H 'Accept: application/json'; echo
 
 echo; echo "== Apagando"
 curl -s -o /dev/null -w "HTTP %{http_code} (esperado 204)\n" -X DELETE \
