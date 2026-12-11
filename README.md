@@ -12,7 +12,21 @@ a voz das cidades no fediverso, e uma camada de IA gera painéis para os gestore
 
 | Módulo | O que faz |
 |---|---|
-| `ngsild-client` | Cliente NGSI-LD usado por todos os grupos, mais a carga dos 15 municípios da RM Natal |
+| `ngsild-client` | Cliente NGSI-LD usado por todos os grupos e as cargas de dados (cidades, saúde, escolas, praças) |
+
+## Dados no broker
+
+| Tipo | O que é | Quantidade | Fonte |
+|---|---|---|---|
+| `Cidade` | Municípios da RM Natal | 15 | IBGE |
+| `PointOfInterest` | Unidades de saúde municipais | 487 | CNES |
+| `PointOfInterest` | Escolas municipais | 386 | CNEFE / Censo 2022 |
+| `PointOfInterest` | Praças e parques | 647 | OpenStreetMap |
+
+Os pontos de interesse seguem o modelo `PointOfInterest` dos
+[Smart Data Models da FIWARE](https://github.com/smart-data-models/dataModel.PointOfInterest).
+O `@context` do projeto está em `contracts/fgn-context.jsonld`.
+**Consultas de exemplo: [docs/CONSULTAS.md](docs/CONSULTAS.md).**
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -33,7 +47,7 @@ a voz das cidades no fediverso, e uma camada de IA gera painéis para os gestore
 ```bash
 docker compose up -d                       # sobe Scorpio + PostgreSQL/PostGIS (~1 min na 1ª vez)
 bash scripts/01-smoke-test.sh              # confere se o broker responde
-mvn -q -pl ngsild-client exec:java         # grava os 15 municípios da RM Natal
+bash scripts/carregar-dados.sh             # grava cidades, saúde, escolas e praças (~20 s)
 mvn verify                                 # testes unitários + testes contra o Scorpio
 ```
 

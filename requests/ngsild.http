@@ -40,3 +40,43 @@ Link: {{ctx}}
 GET {{broker}}/ngsi-ld/v1/entities/urn:ngsi-ld:PointOfInterest:cnes:2374528
 Accept: application/json
 Link: {{ctx}}
+
+### 8. Escolas municipais de Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=category==%22education%22;refCidade==%22urn:ngsi-ld:Cidade:natal%22&options=keyValues&attrs=name,address&limit=200
+Accept: application/json
+Link: {{ctx}}
+
+### 9. CMEIs (educação infantil) de Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=category==%22kindergarten%22;refCidade==%22urn:ngsi-ld:Cidade:natal%22&options=keyValues&attrs=name&limit=100
+Accept: application/json
+Link: {{ctx}}
+
+### 10. Praças e parques de Parnamirim
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=category==%22leisure%22;refCidade==%22urn:ngsi-ld:Cidade:parnamirim%22&options=keyValues&attrs=name,source&limit=100
+Accept: application/json
+Link: {{ctx}}
+
+### 11. Tudo a até 500 m do centro histórico de Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&georel=near;maxDistance==500&geometry=Point&coordinates=[-35.2094,-5.7945]&options=keyValues&attrs=name,category
+Accept: application/json
+Link: {{ctx}}
+
+### 12. Escolas a até 1 km do Centro de Saúde de Arês
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=category==%22education%22&georel=near;maxDistance==1000&geometry=Point&coordinates=[-35.16,-6.193]&options=keyValues&attrs=name
+Accept: application/json
+Link: {{ctx}}
+
+### 13. Tudo dentro de um retângulo da Zona Sul de Natal
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&georel=within&geometry=Polygon&coordinates=[[[-35.22,-5.86],[-35.18,-5.86],[-35.18,-5.82],[-35.22,-5.82],[-35.22,-5.86]]]&options=keyValues&attrs=name,category&limit=200
+Accept: application/json
+Link: {{ctx}}
+
+### 14. Unidades SUS de Macaíba
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=atendimentoSus==true;refCidade==%22urn:ngsi-ld:Cidade:macaiba%22&options=keyValues&attrs=name,description&limit=100
+Accept: application/json
+Link: {{ctx}}
+
+### 15. Praças perto do centro, em GeoJSON
+GET {{broker}}/ngsi-ld/v1/entities?type=PointOfInterest&q=category==%22leisure%22&georel=near;maxDistance==2000&geometry=Point&coordinates=[-35.2094,-5.7945]&attrs=name,location
+Accept: application/geo+json
+Link: {{ctx}}
