@@ -13,7 +13,7 @@
 
 services:
   scorpio:
-    image: scorpiobroker/all-in-one-runner:${SCORPIO_TAG}
+    image: quay.io/fiware/scorpio:${SCORPIO_TAG}
     platform: linux/amd64
     container_name: fgn-scorpio
     hostname: scorpio
